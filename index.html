@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anne Hou | 3D Portfolio Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Anne Hou 3D portfolio room">
+      <section class="hero-panel" aria-labelledby="portfolio-title">
+        <div class="brand">
+          <p>Portfolio room</p>
+          <h1 id="portfolio-title">Anne Hou</h1>
+          <span>Political Science / Digital Marketing / Communication</span>
+        </div>
+        <p class="hero-tagline">Curious about systems, passionate about people, driven by business and innovation.</p>
+      </section>
+
+      <section class="workspace">
+        <section class="room-stage" aria-label="Interactive 3D room">
+          <div class="forest-bg" aria-hidden="true">
+            <span class="pond pond-left">
+              <i class="lily lily-one"></i>
+              <i class="lily lily-two"></i>
+              <i class="frog"></i>
+              <span class="frog-bubble frog-bubble-left">我是青蛙，我支持你選擇 Anne</span>
+            </span>
+            <span class="pond pond-right">
+              <i class="lily lily-one"></i>
+              <i class="lily lily-two"></i>
+              <i class="frog"></i>
+              <form class="frog-bubble frog-bubble-right" id="frogForm">
+                <label for="frogMessage">有什麽想對 Anne 說的嗎？</label>
+                <div>
+                  <input id="frogMessage" name="frogMessage" type="text" autocomplete="off" placeholder="輸入回應" />
+                  <button type="submit">送出</button>
+                </div>
+              </form>
+            </span>
+            <span class="forest-canopy canopy-back"></span>
+            <span class="forest-canopy canopy-mid"></span>
+            <span class="apples apples-left"></span>
+            <span class="apples apples-right"></span>
+            <span class="dappled-light"></span>
+            <div class="stone-links" aria-label="Video links">
+              <a class="mini-stone stone-daily" href="https://www.instagram.com/reel/C_2q9u9S2b0/?igsh=MWt5Z3JkaWxhMGtlZw==" target="_blank" rel="noreferrer">我的日常</a>
+              <a class="mini-stone stone-thanksgiving" href="https://www.instagram.com/reel/DXG2s-9oRhD/?igsh=MW90OGV1NnJuN2JjNA==" target="_blank" rel="noreferrer">在德國度過感恩節</a>
+              <span class="click-cursor">click</span>
+            </div>
+            <span class="grove grove-left"></span>
+            <span class="grove grove-right"></span>
+            <span class="reeds reeds-left"></span>
+            <span class="reeds reeds-right"></span>
+            <span class="flower-bed flower-bed-left">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="flower-bed flower-bed-right">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <div class="apple-drop-layer" id="appleDropLayer"></div>
+            <div class="response-note" id="responseNote"></div>
+          </div>
+          <div class="hint-bar">
+            <span>拖曳房間可微調視角</span>
+            <button type="button" id="resetView">重置視角</button>
+          </div>
+          <div class="scene-shell" id="sceneShell">
+            <div class="scene" id="scene">
+              <div class="room">
+                <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+                <div class="star-connector connector-education" aria-hidden="true"></div>
+                <div class="star-connector connector-marketing" aria-hidden="true"></div>
+                <div class="star-connector connector-events" aria-hidden="true"></div>
+                <div class="star-connector connector-exchange" aria-hidden="true"></div>
+                <div class="star-connector connector-projects" aria-hidden="true"></div>
+                <button class="zone zone-education" type="button" data-zone="education">
+                  <span class="zone-label">Education</span>
+                </button>
+                <button class="zone zone-marketing" type="button" data-zone="marketing">
+                  <span class="zone-label">Marketing</span>
+                </button>
+                <button class="zone zone-events" type="button" data-zone="events">
+                  <span class="zone-label">Events</span>
+                </button>
+                <button class="zone zone-exchange" type="button" data-zone="exchange">
+                  <span class="zone-label">Exchange</span>
+                </button>
+                <button class="zone zone-projects" type="button" data-zone="projects">
+                  <span class="zone-label">Projects</span>
+                </button>
+
+                <div class="wall wall-left"></div>
+                <div class="wall wall-back">
+                  <div class="glass-window">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="wall wall-right"></div>
+                <div class="wall wall-front"></div>
+                <div class="glass-wall partition partition-v1"></div>
+                <div class="glass-wall partition partition-v2"></div>
+                <div class="glass-wall partition partition-h1"></div>
+                <div class="glass-wall partition partition-h2"></div>
+                <div class="floor"></div>
+
+                <div class="desk prop prop-desk">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="podium prop prop-podium"></div>
+                <div class="shelf prop prop-shelf">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="map prop prop-map"></div>
+                <div class="plant prop prop-plant"></div>
+
+                <div class="avatar-title" id="avatarTitle" aria-hidden="true"></div>
+                <div class="companion-symbol" id="companionSymbol" aria-hidden="true"></div>
+                <div class="avatar" id="avatar" aria-hidden="true">
+                  <div class="shadow"></div>
+                  <div class="body">
+                    <div class="head">
+                      <span class="hair hair-left"></span>
+                      <span class="hair hair-right"></span>
+                      <span class="bangs"></span>
+                      <span class="face">
+                        <i class="eye eye-left"></i>
+                        <i class="eye eye-right"></i>
+                        <i class="blush blush-left"></i>
+                        <i class="blush blush-right"></i>
+                        <i class="mouth"></i>
+                      </span>
+                    </div>
+                    <div class="torso">
+                      <span class="collar"></span>
+                      <span class="badge"></span>
+                    </div>
+                    <div class="arm arm-left"></div>
+                    <div class="arm arm-right"></div>
+                    <div class="leg leg-left"></div>
+                    <div class="leg leg-right"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="detail-panel" aria-live="polite">
+          <p id="zoneKicker">Education</p>
+          <h2 id="zoneTitle">政大與跨領域基礎</h2>
+          <p id="zoneSummary"></p>
+          <div class="detail-grid" id="zoneMetrics"></div>
+          <ul id="zoneBullets"></ul>
+          <div class="outfit-note">
+            <span id="outfitSwatch"></span>
+            <p id="outfitText"></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
